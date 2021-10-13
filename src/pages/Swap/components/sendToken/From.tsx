@@ -22,7 +22,7 @@ const From = () => {
         border="1px"
         borderColor="#DEE5ED"
       >
-        <InputSelector />
+        <InputSelector max />
       </Box>
     </>
   );
