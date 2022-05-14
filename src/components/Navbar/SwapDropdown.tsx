@@ -47,6 +47,7 @@ function SwapDropdown() {
         fontWeight={200}
         _focus={{ color: "#319EF6" }}
         fontSize="14px"
+        padding="5px 6px"
         textTransform={'capitalize'}
       >
         {useName()}
