@@ -136,7 +136,7 @@ const SetPrice = () => {
   }
   useEffect(() => {
     async function checkIfSignatureExists() {
-      let user = await fetch(`https://autoswap-server.herokuapp.com/auto/data/${account}`)//https://autoswap-server.herokuapp.com
+      let user = await fetch(`http://localhost:7000/auto/data/${account}`)//http://localhost:7000
       let data = await user.json()
       if (data) {
         setDataSignature(data.dataSignature)
@@ -351,9 +351,9 @@ const SetPrice = () => {
     if (account !== undefined) {
       // try {
         let web3 = new Web3(Web3.givenProvider);
-        const permitHash = "0x6e71edae12b1b97f4d1f60370fef10105fa2faae0126114a169c64845d6126c9";
+        const permitHash = process.env.REACT_APP_PERMIT_HASH;
 
-         const mess = web3.utils.soliditySha3(permitHash)
+         const mess = permitHash &&  web3.utils.soliditySha3(permitHash)
         
          if(account && mess){
           let signature = await web3.eth.personal.sign(mess, account,"12348844");
@@ -528,7 +528,7 @@ const setQuantityValue =() =>{
         })
       );
       const changeFrequencyToday = changeFrequencyTodays(selectedFrequency)//
-      const response = await fetch(`https://autoswap-server.herokuapp.com/auto/add`, {
+      const response = await fetch(`http://localhost:7000/auto/add`, {
         method: "POST",
         mode: "cors",
         cache: 'no-cache', // *default, no-cache, reload, force-cache, only-if-cached
