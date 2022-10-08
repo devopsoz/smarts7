@@ -1,30 +1,12 @@
 import React, { useEffect, useState } from "react"
 import { ChevronDownIcon } from "@chakra-ui/icons"
 import { Button, Flex, Img, Menu, MenuButton, MenuItem, MenuList, Text, useColorModeValue } from "@chakra-ui/react"
-import { binanceTestMarketArray,polygonMarketArray,binanceMarketArray, binanceFreeMarketArray } from "../state/swap/hooks"
+import { binanceTestMarketArray,polygonMarketArray,binanceMarketArray } from "../state/swap/hooks"
 
-// const binanceMarketArray = [
-//   {name:"Smartswap",image:"Smartswap.png"},
-//   {name:"Pancakeswap",image:"Pancakeswap.png"},
-// ]
-
-// const polygonMarketArray = [
-//   {name:"Smartswap",image:"Smartswap.png"},
-//   {name:"Quickswap",image:"Quickswap.png"}
-// ]
-
-// const binanceTestMarketArray = [
-//   {name:"Smartswap",image:"Smartswap.png"},
-// ]
-const MarketDropDown = ({marketType,setMarketType,chainID,switchMarket,type}:{marketType:string,setMarketType:React.Dispatch<React.SetStateAction<string>>,chainID:number | undefined,switchMarket:(market:string)=>void,type?:string}) => {
-  const [marketArray,setMarketArray] = useState(binanceFreeMarketArray)
+const MarketDropDown = ({marketType,setMarketType,chainID,switchMarket}:{marketType:string,setMarketType:React.Dispatch<React.SetStateAction<string>>,chainID:number | undefined,switchMarket:(market:string)=>void}) => {
+  const [marketArray,setMarketArray] = useState(binanceMarketArray)
   useEffect(()=>{
-    console.log({type})
-    if(chainID === 56 && type==="free"){
-      setMarketArray(binanceFreeMarketArray)
-    }else if(chainID===56 && type !=="free"){
-      setMarketArray(binanceMarketArray)
-    }
+    if(chainID === 56) setMarketArray(binanceMarketArray)
     if(chainID === 97) setMarketArray(binanceTestMarketArray)
     else if(chainID === 137) setMarketArray(polygonMarketArray)
   },[chainID])
