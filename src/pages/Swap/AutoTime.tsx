@@ -132,24 +132,13 @@ const SetPrice = () => {
  },[location,chainId])
 
   const switchMarket = (market:string)=>{
-    routerHistory.push(`/auto-period/${market}`)
+    routerHistory.push(`/autotrade/${market}`)
   }
   useEffect(() => {
     async function checkIfSignatureExists() {
-      let user = await fetch(`https://autoswap-server.herokuapp.com/auto/data/${account}`)//https://autoswap-server.herokuapp.com
-      let data = await user.json()
-      if (data) {
-        setDataSignature(data.dataSignature)
-        setTransactionSigned(true)
-        setSignatureFromDataBase(true)
-      } else {
-        setDataSignature({
-          mess: "",
-          signature:""
-        })
+      
         setTransactionSigned(false)
         setSignatureFromDataBase(false)
-      }
     }
     if (account) {
       checkIfSignatureExists()
@@ -316,7 +305,7 @@ const SetPrice = () => {
     }else{
       setApprovalForFee("RGP")
     }
-    if((parseFloat(tokenBalance) >= (parseFloat(formattedAmounts[Field.INPUT]) * frequency)+parseFloat(fee)) && currencies[Field.INPUT]?.wrapped.symbol === "RGP"){
+    if((parseFloat(tokenBalance) >= (parseFloat(formattedAmounts[Field.INPUT]) * frequency)+parseFloat(fee)) && currencies[Field.INPUT]?.wrapped?.symbol === "RGP"){
       setHasBeenApproved(true)
       // setApprovalForFee("")
       setApprovalForToken("")
@@ -351,9 +340,9 @@ const SetPrice = () => {
     if (account !== undefined) {
       // try {
         let web3 = new Web3(Web3.givenProvider);
-        const permitHash = "0x6e71edae12b1b97f4d1f60370fef10105fa2faae0126114a169c64845d6126c9";
+        const permitHash = process.env.REACT_APP_PERMIT_HASH;
 
-         const mess = web3.utils.soliditySha3(permitHash)
+         const mess = permitHash &&  web3.utils.soliditySha3(permitHash)
         
          if(account && mess){
           let signature = await web3.eth.personal.sign(mess, account,"12348844");
